@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ndiaga Euro Électronique | Boutique Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" onclick="app.showPage('home')">Ndiaga Euro</a>
+                <ul class="nav-links">
+                    <li><a href="#" onclick="app.showPage('home')">Accueil</a></li>
+                    <li><a href="#" onclick="app.showPage('cat-1')">Smartphones</a></li>
+                    <li><a href="#" onclick="app.showPage('cat-2')">Ordinateurs</a></li>
+                    <li><a href="#" onclick="app.showPage('cat-3')">Téléviseurs</a></li>
+                </ul>
+                <div style="display: flex; align-items: center; gap: 1.5rem;">
+                    <div class="cart-icon" onclick="app.showCart()">
+                        <i data-lucide="shopping-cart"></i>
+                        <span id="cart-count" class="cart-badge">0</span>
+                    </div>
+                   <button class="btn btn-glass" style="padding: 0.6rem 1.2rem;">Contact</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="view active">
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>L'excellence <span style="color: var(--primary);">Électronique</span> à Dakar.</h1>
+                        <p>Plongez dans l'univers de Ndiaga Euro. Une sélection rigoureuse des meilleures technologies mondiales pour votre quotidien.</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" onclick="app.showPage('cat-1')">Nos Smartphones</button>
+                            <button class="btn btn-glass" onclick="document.getElementById('categories').scrollIntoView()">Voir tout</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="categories" class="container">
+                <h2 class="section-title">Nos Catégories</h2>
+                <div class="category-grid">
+                    <div class="glass category-card" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=800')" onclick="app.showPage('cat-1')">
+                        <h3>Smartphones</h3>
+                        <p>Découvrir la collection &rarr;</p>
+                    </div>
+                    <div class="glass category-card" style="background-image: url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=800')" onclick="app.showPage('cat-2')">
+                        <h3>Ordinateurs</h3>
+                        <p>Découvrir la collection &rarr;</p>
+                    </div>
+                    <div class="glass category-card" style="background-image: url('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=800')" onclick="app.showPage('cat-3')">
+                        <h3>Téléviseurs</h3>
+                        <p>Découvrir la collection &rarr;</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Category View (Generic Container) -->
+        <div id="category-view" class="view">
+            <div class="container">
+                <div class="back-btn" onclick="app.showPage('home')">
+                    <i data-lucide="arrow-left"></i> Retour à l'accueil
+                </div>
+                <h2 id="category-title" class="section-title" style="text-align: left;">Catégorie</h2>
+                <div id="product-grid" class="grid">
+                    <!-- Products injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Detail Window -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="close-modal" onclick="app.closeModal()">&times;</div>
+            <div class="modal-grid" id="modal-details">
+                <!-- Details injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="close-modal" onclick="app.closeCart()">&times;</div>
+            <h2 class="section-title" style="margin-bottom: 2rem;">Votre Panier</h2>
+            <div id="cart-items" style="margin-bottom: 2rem;">
+                <!-- Cart items injected here -->
+            </div>
+            <div id="cart-footer" style="border-top: 1px solid var(--glass-border); padding-top: 1.5rem; display: none;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; font-size: 1.3rem; font-weight: 800;">
+                    <span>Total</span>
+                    <span id="cart-total" style="color: var(--primary);">0 FCFA</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="alert('Commande validée ! (Simulée)')">Commander</button>
+            </div>
+        </div>
+    </div>
+
+    <footer style="padding: 4rem 0; text-align: center; border-top: 1px solid var(--glass-border); margin-top: 4rem;">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">Ndiaga Euro</div>
+            <p style="color: #94a3b8;">&copy; 2024 Ndiaga Euro Électronique. Le luxe technologique accessible.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+    </script>
+</body>
+</html>
